@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crash Investigation – Auto Graded Test</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f2f2f2; padding:20px; }
+.container { background:#fff; padding:20px; max-width:1000px; margin:auto; }
+.question { margin-bottom:20px; }
+.answers label { display:block; margin-left:20px; cursor:pointer; }
+button { padding:12px 25px; font-size:16px; margin-top:20px; }
+.correct { color:green; font-weight:bold; }
+.incorrect { color:red; font-weight:bold; }
+.result { font-size:18px; margin-top:25px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Crash Investigation – Written Test</h1>
+
+<form id="quiz">
+
+<script>
+const questions = [
+["Allows officers to intentionally crash a patrol car to prevent or stop a suspect they are chasing.",
+["Deliberate intent","Collision","Legal intervention","Cataclysm"],"C"],
+
+["Any motorized vehicle moving or stopped (not parked) being used in the transportation of persons or property.",
+["Traffic unit","Functional vehicle","Motor vehicle in transport","Controlled vehicle"],"C"],
+
+["Crash vehicle overturning, fire starting in the vehicle while in motion, fall or jump from vehicle.",
+["Collision","Non-collision","Deliberate intent","Cataclysm"],"B"],
+
+["Act of nature.",
+["Collision","Legal intervention","Cataclysm","Non-collision"],"C"],
+
+["Unit involved in the crash but where there is no direct contact between it and another unit in the crash.",
+["Phantom vehicle","Traffic unit","Motor vehicle in transport","Controlled unit"],"A"],
+
+["Result of an unstabilized situation which includes at least one incident of personal injury or vehicular damage not a direct result of cataclysm or deliberate intent.",
+["Collision","Crash","Non-collision","Cataclysm"],"B"],
+
+["The location where a traffic unit comes to rest after the collision.",
+["Point of impact","Controlled position","Downstream","Final rest position"],"D"],
+
+["An intentional or purposeful crashing of a motor vehicle to cause injury or property damage.",
+["Legal intervention","Deliberate intent","Collision","Cataclysm"],"B"],
+
+["How many days from the original crash date can the TRACS report be changed?",
+["15 days","30 days","60 days","10 days"],"B"],
+
+["Crash with no injury, death, or towing. Also if an incident occurred on private property or was a result of deliberate intent or cataclysm.",
+["Reportable","Moderate","Major","Non-reportable"],"D"],
+
+["All crash reports must be done in which program?",
+["NCIC","CLEAN","TRACS","JNET"],"C"],
+
+["Which traffic incident includes serious bodily injury/fatalities, vehicle over an embankment, car fires?",
+["Major","Minor","Moderate","Non-reportable"],"C"],
+
+["Unintentional situation that includes at least one harmful event not directly resulting from a catastrophe.",
+["Crash","Collision","Non-collision","Cataclysm"],"B"],
+
+["Events occur or the conditions that exist relative to the driver and the vehicle before the trip is started.",
+["Post-trip","Pre-trip","Stabilized","Controlled"],"B"],
+
+["Final rest occurs when there is no driver input from impact to final rest.",
+["Controlled","Stabilized","Downstream","Uncontrolled"],"D"],
+
+["Crash situation set of events not under human control. It originates when control is lost and terminates when control is regained.",
+["Controlled","Un-stabilized","Stabilized","Collision"],"B"],
+
+["Final rest position when there is driver input after impact and before final rest.",
+["Uncontrolled","Stabilized","Controlled","Point of impact"],"C"],
+
+["What must you conduct before exiting your vehicle at a scene?",
+["Scene survey","Windshield assessment","Field sketch","Point of impact"],"B"],
+
+["The place where a traffic unit strikes another traffic unit or overturns.",
+["Final rest position","Downstream","Upstream","Point of impact"],"D"],
+
+["Which traffic incident includes multiple fatalities, tour bus incidents, hazardous materials release.",
+["Moderate","Major","Minor","Non-reportable"],"B"],
+
+["This type of crash must occur on a highway open to the public and involves injury, death, or towing.",
+["Moderate","Major","Reportable","Non-reportable"],"C"],
+
+["What is made by a stationary or slow-moving vehicle?",
+["Gouge","Groove","Chip","Yaw"],"C"],
+
+["Damage which affects operation but vehicle may leave scene.",
+["Disabling","Functional","Cosmetic","Structural"],"B"],
+
+["Reference points you can put your hand on.",
+["Intangible","Tangible","Temporary","Long term"],"B"],
+
+["Made by moving vehicle?",
+["Chip","Groove","Gouge","Yaw"],"C"],
+
+["Branch that monitors traffic flow and roadway repair.",
+["Police","Fire","EMS","PennDOT"],"D"],
+
+["Tar drawn into tire tread from heat of skidding.",
+["Yaw","Grooving","ABS","Stippling"],"D"],
+
+["Branch that serves as incident commander.",
+["EMS","Police","Fire","PennDOT"],"B"],
+
+["Damage that prevents vehicle from leaving scene.",
+["Functional","Cosmetic","Disabling","Structural"],"C"],
+
+["Long narrow indentation or furrow.",
+["Gouge","Groove","Chip","Yaw"],"B"],
+
+["Traffic entering the scene.",
+["Downstream","Controlled","Northbound","Upstream"],"D"],
+
+["Marks left by sideways moving tire.",
+["Skid","ABS","Yaw","Groove"],"C"],
+
+["Gas spills, skid marks, blood are what type of evidence?",
+["Long term","Tangible","Permanent","Short term"],"D"],
+
+["Yaw cord length.",
+["20 ft","25 ft","30 ft","40 ft"],"C"],
+
+["Gouges and roadway damage evidence type.",
+["Short term","Temporary","Intangible","Long term"],"D"],
+
+["Two reference points and evidence point method.",
+["Coordinate","Baseline","Triangulation","Heel to toe"],"C"],
+
+["Braking marks above 30 mph.",
+["Skid","ABS","Yaw","Groove"],"B"],
+
+["Last resort measuring method.",
+["Baseline","Heel to toe","Coordinate","Triangulation"],"B"],
+
+["Rough draft drawing at scene.",
+["Diagram","Scale drawing","Final sketch","Field sketch"],"D"],
+
+["Temporary reference points.",
+["Tangible","Long term","Intangible","Permanent"],"C"],
+
+["Traffic leaving scene.",
+["Upstream","Controlled","Stabilized","Downstream"],"D"],
+
+["E-W and N-S measuring method.",
+["Triangulation","Heel to toe","Baseline","Coordinate"],"D"],
+
+["Most important part of field sketch.",
+["Scale","Legend","Measurements","North arrow"],"D"]
+];
+
+questions.forEach((q,i)=>{
+document.write(`<div class="question"><strong>${i+1}. ${q[0]}</strong><div class="answers">`);
+["A","B","C","D"].forEach((l,j)=>{
+document.write(`<label><input type="radio" name="q${i}" value="${l}"> ${l}. ${q[1][j]}</label>`);
+});
+document.write("</div></div>");
+});
+</script>
+
+<button type="button" onclick="grade()">Submit Test</button>
+</form>
+
+<div id="result" class="result"></div>
+</div>
+
+<script>
+function grade(){
+let score=0, wrong="";
+questions.forEach((q,i)=>{
+let sel=[...document.getElementsByName("q"+i)].find(r=>r.checked);
+if(sel && sel.value===q[2]) score++;
+else wrong+=`<p class="incorrect">❌ Question ${i+1}: Correct answer is ${q[2]}</p>`;
+});
+document.getElementById("result").innerHTML=
+`<p><strong>Score:</strong> ${score} / ${questions.length}</p>`+wrong;
+}
+</script>
+
+</body>
+</html>
